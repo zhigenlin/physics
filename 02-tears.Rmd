@@ -4,7 +4,7 @@
 
 Prerequisites: High school mathematics
 
-General relativity is the theory developed by Einstein that predicts the existence of black holes, "cosmic bod[ies] of extremely intense gravity from which nothing, not even light, can escape"[^1].
+General relativity is the theory developed by Einstein that predicts the existence of black holes, "cosmic bodies of extremely intense gravity from which nothing, not even light, can escape"[^1].
 
 The general mathematical intuition behind light, or anything else, not being able to escape from black holes is actually surprising simple.
 
@@ -15,13 +15,13 @@ $$
 c^2=a^2+b^2
 \end{equation}
 $$
-However, (the positive square root of) the right hand side of the above equation can also be thought of as the shortest distance between two points in a 2D map, assuming the ground is flat. In this case, $a$ would be the horizontal distance and $b$ would be the vertical distance (or vice versa).
+However, (the positive square root of) the right hand side of the above equation can also be thought of as the shortest distance between two locations - the idea of 'as the crow flies' distance, although this would technically assume that the ground is flat.
 
-In other words, suppose I want to find the distance between where I'm sitting and the corner of the room. I am located at $(x_1,y_1,z_1)$ and the corner of the room is at $(x_2,y_2,z_2)$. Then, the distance I want can be calculated using the equation below.
+Incorporating height into this idea too, suppose I want to find the distance between where I am and some point at the top of a building. If I am located at $(x_1,y_1,z_1)$ and the corner of the room is at $(x_2,y_2,z_2)$, then the distance can be calculated as
 
 $$
 \begin{equation}
-Distance=\sqrt{(x_2-x_1)^2+(y_2-y_1)^2+(z_2-z_1)^2}
+Distance=\sqrt{(x_2-x_1)^2+(y_2-y_1)^2+(z_2-z_1)^2}.
 \end{equation}
 $$
 Written more like the Pythagorean theorem, it would look like
@@ -40,16 +40,16 @@ ds^2=dx^2+dy^2+dz^2.
 \end{equation}
 $$
 
-The equation above relates to flat space. However, Einstein, in his special theory of relativity (1905), incorporates time into our model, creating 'spacetime'.[^2]
+In the modern interpretation of Einstein's special theory of relativity (1905), space and time are fused into a single four-dimensional continuum called 'spacetime'.[^2] The equation above is then modified to the form below and is now known as the 'spacetime interval'.
 
 $$
 \begin{equation}
 ds^2=-dt^2+dx^2+dy^2+dz^2.
 \end{equation}
 $$
-The spacetime interval above can be seen as a way to compare different journeys in spacetime.[^3]
+The spacetime interval can be seen as a way to compare different journeys in spacetime.[^3]
 
-Spacetime is flat in special relativity, which does not incorporate gravity. Think of it as the universe, but with nothing in it.
+Spacetime is flat in special relativity, which does not incorporate gravity. Since all objects would command some level of gravity, spacetime in special relativity can be thought of as an universe with no matter.
 
 In the general theory of relativity (1915), Einstein considers a curved spacetime.[^4] One of the spacetime intervals that solves Einstein's equations, called the Schwarzschild solution, is given below in simplified notation.
 
@@ -58,11 +58,13 @@ $$
 ds^2 = -\left(1 - \frac{2M}{r}\right) dt^2 + \frac{dr^2}{\left(1 - \frac{2M}{r}\right)} + r^2 d\theta^2 + r^2 \sin^2 \theta\, d\phi^2
 \end{equation}
 $$
-We have converted into 'spherical coordinates', so instead of using $x$, $y$ and $z$, we are now using a radial coordinate $r$ (think the radius of a circle), along with two angular coordinates called 'theta' $\theta$ and 'phi' $\phi$.^ In the spacetime interval, there is also the mass of an object of interest $M$.[^5]
+(Schwarzschild, 1916)
+
+Earlier we used $x$, $y$ and $z$ coordinates (e.g. $x$ is east-west, $y$ is north-south and $z$ is up-down). But here, it is more convenient to use 'spherical coordinates' - we are now using a radial coordinate $r$ (think the radius of a circle), along with two angular coordinates called 'theta' $\theta$ and 'phi' $\phi$. This is discussed in more detail in Appendix 1. In the spacetime interval, there is also the mass of an object of interest $M$.[^5]
 
 In fact, this spacetime interval describes a simple case of a non-spinning non-electrically-charged black hole. Apart from $r=0$, which is the famous 'singularity' of a black hole, we can see that something interesting happens when $r<2M$.[^6]
 
-When $r>2M$, the $-(1-\frac{2M}{r})$ term is negative and hence the behaviour is reminiscent of the special relativity case, where the $dt$ term is negative compared to other terms. When $r<2M$, both the $dt^2$ and $dr^2$ terms flip sign.
+When $r>2M$, the $-(1-\frac{2M}{r})$ term is negative and hence the behaviour is reminiscent of the equation before the last one (the special relativity case), where the $dt$ term is negative compared to other terms. When $r<2M$, both the $dt^2$ and $dr^2$ terms flip sign.
 
 If the object of interest is a black hole, then $r=2M$ is called the event horizon, also known as the Schwarzchild radius in this context.
 
@@ -80,11 +82,13 @@ Earlier, Carroll (2022) explains: "$t$ is the timelike coordinate, while $r$ is 
 
 Susskind and Cabannes (2024) put it this way: "The singularity at $r=0$ is not a place, it is a time! More accurately, it is not a single place but many places all on a time-like curve.
 
-...once we got past the horizon, we cannot avoid eventually running into the singularity. Why? Because we cannot avoid the future... We can go around a place, but we cannot go around a time."^^
+...once we got past the horizon, we cannot avoid eventually running into the singularity. Why? Because we cannot avoid the future... We can go around a place, but we cannot go around a time." I slightly more technical details in Appendix 2.
 
 Later theories included electric charge and spin (angular momentum) into the analysis of black holes, but the fundamental conclusions regarding event horizons are the same.[^9]
 
-^ We could have converted to spherical coordinates earlier.
+### Appendix 1: Spherical coordinates
+
+We could have converted to spherical coordinates earlier.
 
 For example, in the space-only equation,
 
@@ -103,8 +107,9 @@ y = r \sin \theta \sin \phi, \quad
 z = r \cos \theta.
 \end{equation}
 $$
+### Appendix 2: Timelike and spacelike
 
-^^ The most precise way to describe what is going on is to define the words timelike and spacelike.
+The most precise way to describe what is going on is to define the words timelike and spacelike.
 
 Timelike trajectories are trajectories that we normally consider to be physically possible - travelling less than or equal to the speed of light. Spacelike trajectories require travel faster than the speed of light. They are better understood when plotted on a [spacetime diagram](https://en.wikipedia.org/wiki/Spacetime_diagram).
 
@@ -126,6 +131,7 @@ This really should have gone before the previous example chronologically, as spe
 According to special relativity, which takes into account objects travelling at or near the speed of light ($c \approx 300,000$ km/s), the formula for relativistic kinetic energy is
 
 $$K = \left(\frac{1}{\sqrt{1 - \frac{v^2}{c^2}}} - 1\right) mc^2.$$
+(Einstein, 1905)
 
 Consider $K$ as a function of $v$. We can apply a concept that is ubiquitous in applied mathematics, Taylor series (or Taylor theorem).
 
@@ -156,11 +162,27 @@ $$
 \boxed{K \approx \tfrac12 mv^2}.
 $$
 
-This may look familiar. It is the commonly-taught formula for the kinetic energy of a non-rotating object with constant mass $m$ travelling at speed $v$. This teaches us that this formula is only accurate when $v$ is much less than the speed of light, but that is often true for many problems people want to study.
+This may look familiar. It is the commonly-taught formula for the kinetic energy of a non-rotating object with constant mass $m$ travelling at speed $v$. This teaches us that this formula is only accurate when $v$ is much less than the speed of light, but that is often true for many problems people want to study. There are actually more insights that can be discussed in a more general 'version' of the initial equation, which is discussed in Appendix 3.
+
+### Appendix 3: Obtaining insight from a more general energy equation
+
+Instead of using the relativistic kinetic energy equation, we can use the more general equation for energy overall in special relativity, giving the following expansion result.
+
+$$
+E = \frac{mc^2}{\sqrt{1 - \frac{v^2}{c^2}}}
+  = mc^2 + \frac{1}{2}mv^2 + \cdots
+$$
+(Einstein, 1905)
+
+This actually gives us the result we obtained anyway - the traditional kinetic energy term $\frac12 mv^2$ is the second term. For the first term, we also get the famous 'mass–energy equivalence' $E_{rest}=mc^2$ where $E_{rest}$ is rest energy. Again the later terms are less important at lower speeds.
 
 ## References
 
 Carroll, S. The Biggest Ideas in the Universe Volume I: Space, Time and Motion. Oneworld, 2022.
+
+Einstein, A. "Zur Elektrodynamik bewegter Körper" [On the Electrodynamics of Moving Bodies]. Annalen der Physik, 322(10), 891–921, 1905.
+
+Schwarzschild, K. "Über das Gravitationsfeld eines Massenpunktes nach der Einsteinschen Theorie" (On the Gravitational Field of a Mass Point according to Einstein's Theory). Sitzungsberichte der Königlich Preußischen Akademie der Wissenschaften (Berlin), 7, pp. 189–196, 1916.
 
 Susskind, L., & Cabannes, A. General Relativity: The Theoretical Minimum. Penguin Books, 2024.
 

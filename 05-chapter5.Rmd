@@ -1,0 +1,442 @@
+# Appendix: Introduction to Fourier Transforms {#slide-1}
+
+I mentioned Fourier Transforms in the example on quantum mechanics entanglement. The following content is adapted from a presentation I once made and is just to look at how Fourier Transforms are used in simple cases. The presentation itself was based on having read "Some Introductory Exercises in the Manipulation of Fourier Transforms" by Robert H. Cameron (1941 at MIT).
+
+## Using Fourier Transforms {#slide-2}
+
+- Differential equations
+- Difference equations
+  $$f(x) + f(x + 1) + f(x + 2) = e^{x}$$
+- Linear integral equations
+
+$$\rho(x) + \int_{0}^{\infty}\rho(x - t)e^{-t}\,dt = \frac{1}{x^{2} + 1}$$
+
+- Nonlinear integral equations
+  $$\int_{-\infty}^{\infty}f(x - t)f(t)\,dt + 2f(x) = g(x)$$
+
+## Defining the Fourier Transform {#slide-3}
+
+- Fourier transform
+
+$$\mathcal{F}\left\{ f(x) \right\} = F(s) = \frac{1}{\sqrt{2\pi}}\int_{-\infty}^{\infty} f(x)e^{-isx}\,dx$$
+
+- Inverse Fourier transform
+
+$$\mathcal{F}^{-1}\left\{ F(s) \right\} = f(x) = \frac{1}{\sqrt{2\pi}}\int_{-\infty}^{\infty} F(s)e^{isx}\,ds$$
+
+## Defining the Fourier Transform {#slide-4}
+
+The two sign conventions exchange the forward and inverse operations.
+
+- Negative exponent on the forward transform
+
+$$\mathcal F_- f(s)=\frac{1}{\sqrt{2\pi}}\int_{-\infty}^{\infty}f(x)e^{-isx}\,dx=\mathcal F_+^{-1}f(s)$$
+
+- Positive exponent on the forward transform
+
+$$\mathcal F_+ f(s)=\frac{1}{\sqrt{2\pi}}\int_{-\infty}^{\infty}f(x)e^{isx}\,dx=\mathcal F_-^{-1}f(s)$$
+
+## Defining the Fourier Transform {#slide-5}
+
+- Fourier transform
+
+$$\mathcal{F}\left\{ f(x) \right\} = F(s) = \frac{1}{\sqrt{2\pi}}\int_{-\infty}^{\infty} f(x)e^{isx}\,dx$$
+
+- Inverse Fourier transform
+
+$$\mathcal{F}^{-1}\left\{ F(s) \right\} = f(x) = \frac{1}{\sqrt{2\pi}}\int_{-\infty}^{\infty} F(s)e^{-isx}\,ds$$
+
+## Defining the Fourier Transform {#slide-6}
+
+- Fourier transform
+
+$$\mathcal{F}\left\{ f(s) \right\} = F(x) = \frac{1}{\sqrt{2\pi}}\int_{-\infty}^{\infty} f(s)e^{isx}\,ds$$
+
+- Inverse Fourier transform
+
+$$\mathcal{F}^{-1}\left\{ F(x) \right\} = f(s) = \frac{1}{\sqrt{2\pi}}\int_{-\infty}^{\infty} F(x)e^{-isx}\,dx$$
+
+We use the positive exponent for the forward transform from here on. The ODE and PDE examples use $y(s)\mapsto Y(x)$ and $u(s,t)\mapsto U(x,t)$. The difference-differential example uses $f(x)\mapsto F(s)$.
+
+## Properties of Fourier Transforms {#slide-7}
+
+- Linearity
+
+$$\mathcal{F}\left\{ cf(s) + g(s) \right\} = cF(x) + G(x)$$
+
+- One-to-one
+
+If $F(x) = G(x)$, then $f(s) = g(s)$.
+
+- Inverse transform property
+
+$$\mathcal{F}^{-1}\left\{ \mathcal{F}\left\{ f(s) \right\} \right\} = \mathcal{F}^{-1}\{ F(x) \} = f(s)$$
+
+- Fourier's theorem
+
+$$\mathcal{F}\left\{ \mathcal{F}\left\{ f(s) \right\} \right\} = \mathcal{F}\{ F(x) \} = f(-s)$$
+
+
+Assume smooth, rapidly decreasing functions for these identities. For $L^2$ functions, equality holds almost everywhere. The constant $c$ may be real or complex.
+
+Linearity follows by splitting the integral. Apply inversion to recover $f$. Cameron proves uniqueness by applying the transform twice to $F=G$, obtaining $f(-s)=g(-s)$.
+
+
+## Properties of Fourier Transforms {#slide-8}
+
+- Derivatives into multiplication
+
+$$\mathcal{F}\left\{ \frac{d}{ds}f(s) \right\} = -ixF(x)$$
+
+- Translation into exponential multiplication
+
+$$\mathcal{F}\left\{ f(s + \tau) \right\} = e^{-i\tau x}F(x)$$
+
+- Convolution property
+
+$$\mathcal{F}\left\{ f(s)g(s) \right\} = F \ast G$$
+
+- Where $F \ast G = \frac{1}{\sqrt{2\pi}}\int_{-\infty}^{\infty} F(x - u)G(u)\,du$
+
+
+For real $\tau$, substitute $u=s+\tau$ to obtain the phase factor. For the derivative, integrate by parts and check that the boundary term vanishes. The factor $1/\sqrt{2\pi}$ is included in our definition of convolution.
+
+
+## Properties of Fourier Transforms {#slide-9}
+
+- Multiplication into derivatives
+
+$$\mathcal{F}\left\{ isf(s) \right\} = \frac{d}{dx}F(x)$$
+
+- Exponential multiplication into translation
+
+$$\mathcal{F}\left\{ e^{i\tau s}f(s) \right\} = F(x + \tau)$$
+
+- Convolution property
+
+$$\mathcal{F}\left\{ f \ast g \right\} = F(x)G(x)$$
+
+- Where $f \ast g = \frac{1}{\sqrt{2\pi}}\int_{-\infty}^{\infty} f(s - u)g(u)\,du$
+
+
+For real $\tau$, combine $e^{i\tau s}$ with $e^{isx}$ to shift the output to $x+\tau$. Differentiating the kernel with respect to $x$ brings down $is$.
+
+
+## Example: Third Order Linear PDE {#slide-10}
+
+$$\frac{\partial U}{\partial t} + \frac{\partial U}{\partial x} + \frac{\partial^{3}U}{\partial x^{3}} = 0,\quad U = U(x,t)$$
+
+$$\frac{\partial U}{\partial t} = -\frac{\partial U}{\partial x} - \frac{\partial^{3}U}{\partial x^{3}}$$
+
+$$\mathcal{F}^{-1}\left\{ \frac{\partial U}{\partial t} \right\} = \mathcal{F}^{-1}\left\{ -\frac{\partial U}{\partial x} - \frac{\partial^{3}U}{\partial x^{3}} \right\}$$
+
+$$\mathcal{F}^{-1}\left\{ \frac{\partial U}{\partial t} \right\} = -\mathcal{F}^{-1}\left\{ \frac{\partial U}{\partial x} \right\} - \mathcal{F}^{-1}\left\{ \frac{\partial^{3}U}{\partial x^{3}} \right\}$$
+
+## Example: Third Order Linear PDE {#slide-11}
+
+$$\mathcal{F}^{-1}\left\{ \frac{\partial U}{\partial t} \right\} = -\mathcal{F}^{-1}\left\{ \frac{\partial U}{\partial x} \right\} - \mathcal{F}^{-1}\left\{ \frac{\partial^{3}U}{\partial x^{3}} \right\}$$
+
+$$\frac{\partial u}{\partial t} = -is\,u - (is)^{3}u,\quad u(s,t)=\mathcal{F}^{-1}_x\{U(x,t)\}$$
+
+$$\frac{\partial u}{\partial t} = is\left( s^{2} - 1 \right)u$$
+
+## Example: Third Order Linear PDE {#slide-12}
+
+$$\frac{\partial u}{\partial t} = is\left( s^{2} - 1 \right)u$$
+
+$$u = c(s)e^{is\left( s^{2} - 1 \right)t}$$
+
+$$\mathcal{F}\left\{ u \right\} = \mathcal{F}\left\{ c(s)e^{is\left( s^{2} - 1 \right)t} \right\}$$
+
+$$U = \frac{1}{\sqrt{2\pi}}\int_{-\infty}^{\infty} c(s)e^{is\left( s^{2} - 1 \right)t}e^{isx}\,ds$$
+
+
+Despite some shaky logical foundations and purely formal manipulations, any answer given in this paper is completely legitimate if we check that
+
+1.  The final solution, which is in the form of an integral, converges.
+2.  The solution satisfies the original equation.
+
+...of course, there may be other solutions.
+
+
+## Example: Second Order Linear ODE {#slide-13}
+
+$$\frac{d^{2}Y}{dx^{2}} + \frac{dY}{dx} + xY = 0$$
+
+$$\mathcal{F}^{-1}\left\{ \frac{d^{2}Y}{dx^{2}} + \frac{dY}{dx} + xY \right\} = \mathcal{F}^{-1}\{ 0 \}$$
+
+$$\mathcal{F}^{-1}\left\{ \frac{d^{2}Y}{dx^{2}} \right\} + \mathcal{F}^{-1}\left\{ \frac{dY}{dx} \right\} + \mathcal{F}^{-1}\left\{ xY \right\} = 0$$
+
+
+For polynomial coefficients, multiplication by $x^k$ produces derivatives of order $k$ in the transformed variable. When the highest polynomial degree is below the original differential order, the transform reduces the order. Here the linear coefficient $x$ reduces a second-order equation to first order.
+
+
+## Example: Second Order Linear ODE {#slide-14}
+
+$$\mathcal{F}^{-1}\left\{ \frac{d^{2}Y}{dx^{2}} \right\} + \mathcal{F}^{-1}\left\{ \frac{dY}{dx} \right\} + \mathcal{F}^{-1}\left\{ xY \right\} = 0$$
+
+$$(is)^{2}y(s) + is\,y(s) + \mathcal{F}^{-1}\left\{ xY \right\} = 0$$
+
+- Use the property
+
+$$\mathcal{F}\left\{ \frac{d}{ds}y(s) \right\} = -ixY(x)$$
+
+$$i\frac{d}{ds}y(s) = \mathcal{F}^{-1}\left\{ xY(x) \right\}$$
+
+## Example: Second Order Linear ODE {#slide-15}
+
+$$\mathcal{F}^{-1}\left\{ \frac{d^{2}Y}{dx^{2}} \right\} + \mathcal{F}^{-1}\left\{ \frac{dY}{dx} \right\} + \mathcal{F}^{-1}\left\{ xY \right\} = 0$$
+
+$$(is)^{2}y(s) + is\,y(s) + i\frac{dy}{ds} = 0$$
+
+$$\frac{dy}{ds} = -\left( is^{2} + s \right)y$$
+
+$$\int\frac{dy}{y} = -\int\left( is^{2} + s \right)\,ds$$
+
+## Example: Second Order Linear ODE {#slide-16}
+
+$$\int\frac{dy}{y} = -\int\left( is^{2} + s \right)\,ds$$
+
+$$\ln(y) = -i\frac{s^{3}}{3} - \frac{s^{2}}{2} + c'$$
+
+$$y(s) = ce^{-i\frac{s^{3}}{3} - \frac{s^{2}}{2}}$$
+
+Write $A/2=c/\sqrt{2\pi}$.
+
+$$Y(x) = \frac{A}{2}\int_{-\infty}^{\infty} e^{isx}e^{-i\frac{s^{3}}{3} - \frac{s^{2}}{2}}\,ds$$
+
+## Example: Second Order Linear ODE {#slide-17}
+
+$$Y(x) = \frac{A}{2}\int_{-\infty}^{\infty} e^{isx}e^{-i\frac{s^{3}}{3} - \frac{s^{2}}{2}}\,ds$$
+
+$$Y(x) = \frac{A}{2}\int_{-\infty}^{\infty} e^{i\left( sx - \frac{s^{3}}{3} \right)}e^{-\frac{s^{2}}{2}}\,ds$$
+
+$$Y(x) = \frac{A}{2}\int_{-\infty}^{\infty} \cos\left( sx - \frac{s^{3}}{3} \right)e^{-\frac{s^{2}}{2}}\,ds$$
+
+$$Y(x) = A\int_{0}^{\infty} \cos\left( sx - \frac{s^{3}}{3} \right)e^{-\frac{s^{2}}{2}}\,ds$$
+
+
+The sine term is odd and integrates to zero. The cosine term is even, so restricting to $s\geq 0$ doubles its coefficient. Replacing $+dY/dx$ by $-dY/dx$ would give exponential growth instead of Gaussian decay on the real axis.
+
+
+## Fourier's Theorem {#slide-18}
+
+$$\mathcal{F}\{\mathcal{F}f\}(x)=\mathcal{F}\{F\}(x)=f(-x)$$
+
+Square integrability is defined by
+
+$$f\in L^2(\mathbb R)\quad\Longleftrightarrow\quad\int_{-\infty}^{\infty}|f(x)|^2\,dx<\infty.$$
+
+For continuous $f$, a sufficient tail bound is $|f(x)|\le C/|x|^{1/2+\varepsilon}$ for large $|x|$ and some $\varepsilon>0$.
+
+Examples
+
+$$\frac{1}{\sqrt{x^{2} + 1}},\ e^{-x^{4}},\ \frac{\sin(x)}{x^{2} + 1}$$
+
+
+The double-transform identity holds in the $L^2$ sense. In the first example the tail behaves like $1/|x|$, so its square is integrable even though the function itself is not absolutely integrable.
+
+
+## Fourier's Theorem {#slide-19}
+
+$$\mathcal{F}\{\mathcal{F}f\}(x)=\mathcal{F}\{F\}(x)=f(-x)$$
+
+For pointwise inversion at continuity points, assume also $\mathcal F f\in L^1$.
+
+Absolute integrability is defined by
+
+$$f\in L^1(\mathbb R)\quad\Longleftrightarrow\quad\int_{-\infty}^{\infty}|f(x)|\,dx<\infty.$$
+
+For continuous $f$, a sufficient tail bound is $|f(x)|\le C/|x|^{1+\varepsilon}$ for large $|x|$ and some $\varepsilon>0$.
+
+Examples
+
+$$\frac{1}{|x|^{\frac{2}{3}}\sqrt{x^{2} + 1}},\ e^{-x^{4}},\ \frac{\sin(x)}{x^{2} + 1}$$
+
+
+For general $L^1$ functions, interpret the double transform in the distributional sense. Near zero, the first example behaves like $|x|^{-2/3}$, which is integrable but has a nonintegrable square. For power-law tails, $L^1$ requires faster decay than $L^2$.
+
+
+## Fourier's Theorem {#slide-20}
+
+- Allows us to calculate many new definite integrals
+
+$$\mathcal F\{e^{-|x|}\}(s)=F(s)=\sqrt{\frac{2}{\pi}}\,\frac{1}{1+s^2}$$
+
+$$|x| = \left\{ \begin{aligned}
+-x, &\quad x < 0 \\
+ x, &\quad x \geq 0
+\end{aligned} \right.$$
+
+$$\int_{-\infty}^{\infty}\frac{e^{isx}}{s^{2} + 1}\,ds = \pi e^{-|x|}$$
+
+
+Split the transform at zero. The two half-line integrals give $1/(1+is)$ and $1/(1-is)$ before normalisation. Apply the transform again and use the evenness of $e^{-|x|}$.
+
+
+## Difference-Differential Equation {#slide-21}
+
+$$\frac{d}{dx}f(x) + f(x) + f(x + 1) = \frac{1}{x^{2} + 1}$$
+
+$$\mathcal{F}\left\{ f(x + \tau) \right\}(s) = e^{-i\tau s}F(s)$$
+
+$$-isF(s) + F(s) + e^{-is}F(s) = \sqrt{\frac{\pi}{2}}e^{-|s|}$$
+
+$$F(s) = \sqrt{\frac{\pi}{2}}\,\frac{e^{-|s|}}{-is + 1 + e^{-is}}$$
+
+## Difference-Differential Equation {#slide-22}
+
+$$F(s) = \sqrt{\frac{\pi}{2}}\,\frac{e^{-|s|}}{-is + 1 + e^{-is}}$$
+
+$$f(x) = \frac{1}{2}\int_{-\infty}^{\infty} \frac{e^{-|s|}}{-is + 1 + e^{-is}}e^{-isx}\,ds$$
+
+$$\begin{aligned}
+f(x) &= \frac{1}{2}\int_{-\infty}^{0} \frac{e^{-|s|}}{-is + 1 + e^{-is}}e^{-isx}\,ds\\
+&\quad + \frac{1}{2}\int_{0}^{\infty} \frac{e^{-|s|}}{-is + 1 + e^{-is}}e^{-isx}\,ds
+\end{aligned}$$
+
+## Difference-Differential Equation {#slide-23}
+
+$$\begin{aligned}
+f(x) &= \frac{1}{2}\int_{-\infty}^{0} \frac{e^{-|s|}}{-is + 1 + e^{-is}}e^{-isx}\,ds\\
+&\quad + \frac{1}{2}\int_{0}^{\infty} \frac{e^{-|s|}}{-is + 1 + e^{-is}}e^{-isx}\,ds
+\end{aligned}$$
+
+$$\begin{aligned}
+f(x) &= \frac{1}{2}\int_{0}^{\infty}\frac{\left( \cos(sx) - i\sin(sx) \right)e^{-s}\,ds}{1 + \cos(s) - i\sin(s) - is}\\
+&\quad + \frac{1}{2}\int_{0}^{\infty}\frac{\left( \cos(sx) + i\sin(sx) \right)e^{-s}\,ds}{1 + \cos(s) + i\sin(s) + is}
+\end{aligned}$$
+
+
+Replace $s$ by $-s$ in the negative half of the integral and reverse the limits. The two terms are complex conjugates, so their average is real.
+
+
+## Difference-Differential Equation {#slide-24}
+
+$$\begin{aligned}
+f(x) &= \frac{1}{2}\int_{0}^{\infty}\frac{\left( \cos(sx) - i\sin(sx) \right)e^{-s}\,ds}{1 + \cos(s) - i\sin(s) - is}\\
+&\quad + \frac{1}{2}\int_{0}^{\infty}\frac{\left( \cos(sx) + i\sin(sx) \right)e^{-s}\,ds}{1 + \cos(s) + i\sin(s) + is}
+\end{aligned}$$
+
+$$= \int_{0}^{\infty}\frac{\cos(sx) + \cos(sx - s) + s\sin(sx)}{2 + 2\cos(s) + 2s\sin(s) + s^{2}}e^{-s}\,ds$$
+
+
+The denominator is $(1+\cos s)^2+(s+\sin s)^2$. Multiply by the conjugate and use the cosine difference identity. This gives a particular solution. Additional solutions can arise from the homogeneous equation if the allowed function class is enlarged.
+
+
+## Transform for Complex Functions {#slide-25}
+
+$$\mathcal{F}\left\{ f(s) \right\} = F(x) = \frac{1}{\sqrt{2\pi}}\int_{C} e^{isx}f(s)\,ds$$
+
+Choose $C$ so the integral converges and differentiation under the integral is valid.
+
+- On a closed contour, the endpoint values of $e^{isx}f(s)$ must agree.
+- On a contour extending to infinity at both ends, require $e^{isx}f(s)\to 0$ at each end.
+
+
+The exponential can grow off the real axis. Check decay of the full integrand along each end of the contour. These endpoint conditions cancel the boundary term in integration by parts.
+
+
+## Transform for Complex Functions {#slide-26}
+
+$$\mathcal{F}\left\{ \frac{d}{ds}f(s) \right\} = -ixF(x)$$
+
+$$\int_{a}^{b} u\,dv = [uv]_{a}^{b} - \int_{a}^{b} v\,du$$
+
+- Each contour satisfying the convergence and boundary conditions gives a solution. Different contours can give independent solutions.
+
+
+Set $u=e^{isx}$ and $dv=f^\prime(s)\,ds$. The endpoint contribution $[e^{isx}f(s)]_{\partial C}$ vanishes. The remaining integral gives $-ixF(x)$ with our normalisation.
+
+
+## Example: Second Order Linear ODE {#slide-27}
+
+$$\frac{d^{2}Y}{dx^{2}} + \frac{dY}{dx} + xY = 0$$
+
+$$Y(x) = A\int_{0}^{\infty} \cos\left( sx - \frac{s^{3}}{3} \right)e^{-\frac{s^{2}}{2}}\,ds$$
+
+$$Y(x) = \frac{A}{2}\int_{-\infty}^{\infty} e^{i\left( sx - \frac{s^{3}}{3} \right)}e^{-\frac{s^{2}}{2}}\,ds$$
+
+
+This second-order homogeneous equation has two linearly independent solutions. The cosine integral supplies one. Varying $A$ changes only its scale, so we now seek a second solution.
+
+
+## Example: Second Order Linear ODE {#slide-28}
+
+$$\frac{d^{2}Y}{dx^{2}} + \frac{dY}{dx} + xY = 0$$
+
+$$Y(x) = \frac{A}{2}\int_{-\infty}^{\infty} e^{i\left( sx - \frac{s^{3}}{3} \right)}e^{-\frac{s^{2}}{2}}\,ds$$
+
+$$\int_{C} e^{i\left( sx - \frac{s^{3}}{3} \right)}e^{-\frac{s^{2}}{2}}\,ds$$
+
+
+The real axis already gives a convergent integral. To find a different solution, change one end of the path and keep the positive real ray. A deformation with the same endpoints and vanishing connecting arcs would leave the integral unchanged.
+
+
+## Example: Second Order Linear ODE {#slide-29}
+
+$$\frac{d^{2}Y}{dx^{2}} + \frac{dY}{dx} + xY = 0$$
+
+$$\int_{C} e^{i\left( sx - \frac{s^{3}}{3} \right)}e^{-\frac{s^{2}}{2}}\,ds$$
+
+$$isx - \frac{is^{3}}{3} - \frac{s^{2}}{2}$$
+
+Choose $C$ from $+i\infty$ to $0$, then along the positive real axis. On the first leg, $s=it$ with $t$ decreasing from $\infty$ to $0$. The real exponent $-tx-t^3/3+t^2/2$ tends to $-\infty$ as $t\to\infty$.
+
+
+For $s=it$, the cubic contribution is $-t^3/3$. It dominates the positive quadratic term for large positive $t$. On the real ray the Gaussian controls the magnitude. Both bounds still hold after multiplying by $s$ or $s^2$ to differentiate in $x$.
+
+
+## Example: Second Order Linear ODE {#slide-30}
+
+$$\int_{C} e^{i\left( sx - \frac{s^{3}}{3} \right)}e^{-\frac{s^{2}}{2}}\,ds$$
+
+$$-Bi\int_{C} e^{i\left( sx - \frac{s^{3}}{3} \right)}e^{-\frac{s^{2}}{2}}\,ds$$
+
+$$= -Bi\int_{\infty}^{0} e^{i\left( itx + \frac{it^{3}}{3} \right)}e^{\frac{t^{2}}{2}}\,i\,dt$$
+
+$$-Bi\int_{0}^{\infty} e^{i\left( sx - \frac{s^{3}}{3} \right)}e^{-\frac{s^{2}}{2}}\,ds$$
+
+
+Traverse the imaginary ray towards zero. Since $ds=i\,dt$, the factor $-Bi$ becomes $B$ on this leg, and reversing the limits then gives $-B$. The positive real ray keeps its original orientation.
+
+
+## Example: Second Order Linear ODE {#slide-31}
+
+$$-Bi\int_{\infty}^{0} e^{i\left( itx + \frac{it^{3}}{3} \right)}e^{\frac{t^{2}}{2}}\,i\,dt - Bi\int_{0}^{\infty} e^{i\left( sx - \frac{s^{3}}{3} \right)}e^{-\frac{s^{2}}{2}}\,ds$$
+
+$$= -B\int_{0}^{\infty} e^{-\frac{t^{3}}{3} + \frac{t^{2}}{2} - tx}\,dt$$
+
+$$-Bi\int_{0}^{\infty} \cos\left( sx - \frac{s^{3}}{3} \right)e^{-\frac{s^{2}}{2}}\,ds - Bi\int_{0}^{\infty} i\sin\left( sx - \frac{s^{3}}{3} \right)e^{-\frac{s^{2}}{2}}\,ds$$
+
+
+Use Euler’s formula on the real ray. Multiplying the sine term by $-Bi$ gives a real coefficient $B$, while the cosine term has coefficient $-Bi$.
+
+
+## Example: Second Order Linear ODE {#slide-32}
+
+Take the real part for real $B$. The cosine integral multiplied by $-Bi$ is purely imaginary.
+
+$$-B\int_{0}^{\infty} e^{-\frac{t^{3}}{3} + \frac{t^{2}}{2} - tx}\,dt$$
+
+$$-Bi\int_{0}^{\infty} i\sin\left( sx - \frac{s^{3}}{3} \right)e^{-\frac{s^{2}}{2}}\,ds$$
+
+$$= B\int_{0}^{\infty}\left( e^{-\frac{s^{2}}{2}}\sin\left( sx - \frac{s^{3}}{3} \right) - e^{-\frac{s^{3}}{3} + \frac{s^{2}}{2} - sx} \right)\,ds$$
+
+
+The equation has real coefficients, so the real part of a complex solution is itself a solution. Rename the integration variable $t$ as $s$ before combining the real integrals.
+
+
+## Example: Second Order Linear ODE {#slide-33}
+
+$$\frac{d^{2}Y}{dx^{2}} + \frac{dY}{dx} + xY = 0$$
+
+$$\begin{aligned}
+Y(x) &= A\int_0^\infty e^{-s^2/2}\cos\left(sx-\frac{s^3}{3}\right)\,ds\\
+&\quad+B\int_0^\infty\left[e^{-s^2/2}\sin\left(sx-\frac{s^3}{3}\right)
+-e^{-s^3/3+s^2/2-sx}\right]\,ds.
+\end{aligned}$$
+
+
+The first integral is bounded in $x$ by the integral of the Gaussian. The sine integral is also bounded, but the exponential integral grows without bound as $x\to-\infty$, as seen by restricting it to $1\le s\le 2$. This proves independence. The constants $A$ and $B$ can therefore fit two initial conditions.
+
