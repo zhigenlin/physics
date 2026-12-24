@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="" xml:lang="">
+<head>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>Chapter 4 Appendix: Introduction to Fourier Transforms | Physics</title>
+  <meta name="description" content="Chapter 4 Appendix: Introduction to Fourier Transforms | Physics" />
+  <meta name="generator" content="bookdown 0.48 and GitBook 2.6.7" />
+
+  <meta property="og:title" content="Chapter 4 Appendix: Introduction to Fourier Transforms | Physics" />
+  <meta property="og:type" content="book" />
+  
+  
+  
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Chapter 4 Appendix: Introduction to Fourier Transforms | Physics" />
+  
+  
+  
+
+<meta name="author" content="Zhigen Lin" />
+
+
+<meta name="date" content="2026-12-24" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  
+  
+<link rel="prev" href="quantum-mechanics.html"/>
+
+<script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
+<link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet" />
+
+
+
+
+
+
+
+
+<link href="libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet" />
+<link href="libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet" />
+<script src="libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+
+
+
+<style type="text/css">
+  
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
+
+<link rel="stylesheet" href="style.css" type="text/css" />
+</head>
+
+<body>
+
+
+
+  <div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
+
+    <div class="book-summary">
+      <nav role="navigation">
+
+<ul class="summary">
+<li><a href="./">Physics</a></li>
+
+<li class="divider"></li>
+<li class="chapter" data-level="1" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i><b>1</b> Fundamental Physics</a></li>
+<li class="chapter" data-level="2" data-path="relativity.html"><a href="relativity.html"><i class="fa fa-check"></i><b>2</b> Relativity</a>
+<ul>
+<li class="chapter" data-level="2.1" data-path="relativity.html"><a href="relativity.html#general-relativity-light-cannot-escape-from-black-holes"><i class="fa fa-check"></i><b>2.1</b> General relativity: Light cannot escape from black holes</a>
+<ul>
+<li class="chapter" data-level="2.1.1" data-path="relativity.html"><a href="relativity.html#appendix-1-spherical-coordinates"><i class="fa fa-check"></i><b>2.1.1</b> Appendix 1: Spherical coordinates</a></li>
+</ul></li>
+<li class="chapter" data-level="2.2" data-path="relativity.html"><a href="relativity.html#special-relativity"><i class="fa fa-check"></i><b>2.2</b> Special relativity</a>
+<ul>
+<li class="chapter" data-level="2.2.1" data-path="relativity.html"><a href="relativity.html#appendix-3-obtaining-insight-from-a-more-general-energy-equation"><i class="fa fa-check"></i><b>2.2.1</b> Appendix 3: Obtaining insight from a more general energy equation</a></li>
+</ul></li>
+<li class="chapter" data-level="2.3" data-path="relativity.html"><a href="relativity.html#references"><i class="fa fa-check"></i><b>2.3</b> References</a></li>
+</ul></li>
+<li class="chapter" data-level="3" data-path="quantum-mechanics.html"><a href="quantum-mechanics.html"><i class="fa fa-check"></i><b>3</b> Quantum Mechanics</a>
+<ul>
+<li class="chapter" data-level="3.1" data-path="quantum-mechanics.html"><a href="quantum-mechanics.html#entanglement"><i class="fa fa-check"></i><b>3.1</b> Entanglement</a>
+<ul>
+<li class="chapter" data-level="3.1.1" data-path="quantum-mechanics.html"><a href="quantum-mechanics.html#appendix-1-entanglement-example"><i class="fa fa-check"></i><b>3.1.1</b> Appendix 1: Entanglement example</a></li>
+<li class="chapter" data-level="3.1.2" data-path="quantum-mechanics.html"><a href="quantum-mechanics.html#appendix-2-entanglement-in-practice"><i class="fa fa-check"></i><b>3.1.2</b> Appendix 2: Entanglement in practice</a></li>
+</ul></li>
+<li class="chapter" data-level="3.2" data-path="quantum-mechanics.html"><a href="quantum-mechanics.html#uncertainty-principle"><i class="fa fa-check"></i><b>3.2</b> Uncertainty principle</a></li>
+<li class="chapter" data-level="3.3" data-path="quantum-mechanics.html"><a href="quantum-mechanics.html#references-1"><i class="fa fa-check"></i><b>3.3</b> References</a></li>
+</ul></li>
+<li class="chapter" data-level="4" data-path="fourier.html"><a href="fourier.html"><i class="fa fa-check"></i><b>4</b> Appendix: Introduction to Fourier Transforms</a>
+<ul>
+<li class="chapter" data-level="4.1" data-path="fourier.html"><a href="fourier.html#slide-2"><i class="fa fa-check"></i><b>4.1</b> Using Fourier Transforms</a></li>
+<li class="chapter" data-level="4.2" data-path="fourier.html"><a href="fourier.html#slide-3"><i class="fa fa-check"></i><b>4.2</b> Defining the Fourier Transform</a></li>
+<li class="chapter" data-level="4.3" data-path="fourier.html"><a href="fourier.html#slide-7"><i class="fa fa-check"></i><b>4.3</b> Properties of Fourier Transforms</a></li>
+<li class="chapter" data-level="4.4" data-path="fourier.html"><a href="fourier.html#slide-10"><i class="fa fa-check"></i><b>4.4</b> Example: Third Order Linear PDE</a></li>
+<li class="chapter" data-level="4.5" data-path="fourier.html"><a href="fourier.html#slide-13"><i class="fa fa-check"></i><b>4.5</b> Example: Second Order Linear ODE</a></li>
+<li class="chapter" data-level="4.6" data-path="fourier.html"><a href="fourier.html#slide-18"><i class="fa fa-check"></i><b>4.6</b> Fourier’s Theorem</a></li>
+<li class="chapter" data-level="4.7" data-path="fourier.html"><a href="fourier.html#slide-21"><i class="fa fa-check"></i><b>4.7</b> Difference-Differential Equation</a></li>
+<li class="chapter" data-level="4.8" data-path="fourier.html"><a href="fourier.html#slide-25"><i class="fa fa-check"></i><b>4.8</b> Transform for Complex Functions</a></li>
+<li class="chapter" data-level="4.9" data-path="fourier.html"><a href="fourier.html#slide-27"><i class="fa fa-check"></i><b>4.9</b> Second Solution of the Second Order Linear ODE</a></li>
+</ul></li>
+<li class="divider"></li>
+<li><a href="https://github.com/rstudio/bookdown" target="blank">Published with bookdown</a></li>
+</ul>
+
+      </nav>
+    </div>
+
+    <div class="book-body">
+      <div class="body-inner">
+        <div class="book-header" role="navigation">
+          <h1>
+            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./">Physics</a>
+          </h1>
+        </div>
+
+        <div class="page-wrapper" tabindex="-1" role="main">
+          <div class="page-inner">
+
+            <section class="normal" id="section-">
+<div id="fourier" class="section level1 hasAnchor" number="4">
+<h1><span class="header-section-number">Chapter 4</span> Appendix: Introduction to Fourier Transforms<a href="fourier.html#fourier" class="anchor-section" aria-label="Anchor link to header"></a></h1>
+<p>I mentioned Fourier Transforms in the example on quantum mechanics entanglement. The following content is adapted from a presentation I once made and is just to look at how Fourier Transforms are used in simple cases. The presentation itself was based on having read “Some Introductory Exercises in the Manipulation of Fourier Transforms” by Robert H. Cameron (1941 at MIT).</p>
+<div id="slide-2" class="section level2 hasAnchor" number="4.1">
+<h2><span class="header-section-number">4.1</span> Using Fourier Transforms<a href="fourier.html#slide-2" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<ul>
+<li>Differential equations</li>
+<li>Difference equations
+<span class="math display">\[f(x) + f(x + 1) + f(x + 2) = e^{x}\]</span></li>
+<li>Linear integral equations</li>
+</ul>
+<p><span class="math display">\[\rho(x) + \int_{0}^{\infty}\rho(x - t)e^{-t}\,dt = \frac{1}{x^{2} + 1}\]</span></p>
+<ul>
+<li>Nonlinear integral equations
+<span class="math display">\[\int_{-\infty}^{\infty}f(x - t)f(t)\,dt + 2f(x) = g(x)\]</span></li>
+</ul>
+</div>
+<div id="slide-3" class="section level2 hasAnchor" number="4.2">
+<h2><span class="header-section-number">4.2</span> Defining the Fourier Transform<a href="fourier.html#slide-3" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<ul>
+<li>Fourier transform</li>
+</ul>
+<p><span class="math display">\[\mathcal{F}\left\{ f(x) \right\} = F(s) = \frac{1}{\sqrt{2\pi}}\int_{-\infty}^{\infty} f(x)e^{-isx}\,dx\]</span></p>
+<ul>
+<li>Inverse Fourier transform</li>
+</ul>
+<p><span class="math display">\[\mathcal{F}^{-1}\left\{ F(s) \right\} = f(x) = \frac{1}{\sqrt{2\pi}}\int_{-\infty}^{\infty} F(s)e^{isx}\,ds\]</span></p>
+<p>The two sign conventions exchange the forward and inverse operations.</p>
+<ul>
+<li>Negative exponent on the forward transform</li>
+</ul>
+<p><span class="math display">\[\mathcal F_- f(s)=\frac{1}{\sqrt{2\pi}}\int_{-\infty}^{\infty}f(x)e^{-isx}\,dx=\mathcal F_+^{-1}f(s)\]</span></p>
+<ul>
+<li>Positive exponent on the forward transform</li>
+</ul>
+<p><span class="math display">\[\mathcal F_+ f(s)=\frac{1}{\sqrt{2\pi}}\int_{-\infty}^{\infty}f(x)e^{isx}\,dx=\mathcal F_-^{-1}f(s)\]</span></p>
+<ul>
+<li>Fourier transform</li>
+</ul>
+<p><span class="math display">\[\mathcal{F}\left\{ f(x) \right\} = F(s) = \frac{1}{\sqrt{2\pi}}\int_{-\infty}^{\infty} f(x)e^{isx}\,dx\]</span></p>
+<ul>
+<li>Inverse Fourier transform</li>
+</ul>
+<p><span class="math display">\[\mathcal{F}^{-1}\left\{ F(s) \right\} = f(x) = \frac{1}{\sqrt{2\pi}}\int_{-\infty}^{\infty} F(s)e^{-isx}\,ds\]</span></p>
+<ul>
+<li>Fourier transform</li>
+</ul>
+<p><span class="math display">\[\mathcal{F}\left\{ f(s) \right\} = F(x) = \frac{1}{\sqrt{2\pi}}\int_{-\infty}^{\infty} f(s)e^{isx}\,ds\]</span></p>
+<ul>
+<li>Inverse Fourier transform</li>
+</ul>
+<p><span class="math display">\[\mathcal{F}^{-1}\left\{ F(x) \right\} = f(s) = \frac{1}{\sqrt{2\pi}}\int_{-\infty}^{\infty} F(x)e^{-isx}\,dx\]</span></p>
+<p>We use the positive exponent for the forward transform from here on. The ODE and PDE examples use <span class="math inline">\(y(s)\mapsto Y(x)\)</span> and <span class="math inline">\(u(s,t)\mapsto U(x,t)\)</span>. The difference-differential example uses <span class="math inline">\(f(x)\mapsto F(s)\)</span>.</p>
+</div>
+<div id="slide-7" class="section level2 hasAnchor" number="4.3">
+<h2><span class="header-section-number">4.3</span> Properties of Fourier Transforms<a href="fourier.html#slide-7" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<ul>
+<li>Linearity</li>
+</ul>
+<p><span class="math display">\[\mathcal{F}\left\{ cf(s) + g(s) \right\} = cF(x) + G(x)\]</span></p>
+<ul>
+<li>One-to-one</li>
+</ul>
+<p>If <span class="math inline">\(F(x) = G(x)\)</span>, then <span class="math inline">\(f(s) = g(s)\)</span>.</p>
+<ul>
+<li>Inverse transform property</li>
+</ul>
+<p><span class="math display">\[\mathcal{F}^{-1}\left\{ \mathcal{F}\left\{ f(s) \right\} \right\} = \mathcal{F}^{-1}\{ F(x) \} = f(s)\]</span></p>
+<ul>
+<li>Fourier’s theorem</li>
+</ul>
+<p><span class="math display">\[\mathcal{F}\left\{ \mathcal{F}\left\{ f(s) \right\} \right\} = \mathcal{F}\{ F(x) \} = f(-s)\]</span></p>
+<p>Assume smooth, rapidly decreasing functions for these identities. For <span class="math inline">\(L^2\)</span> functions, equality holds almost everywhere. The constant <span class="math inline">\(c\)</span> may be real or complex.</p>
+<p>Linearity follows by splitting the integral. Apply inversion to recover <span class="math inline">\(f\)</span>. Cameron proves uniqueness by applying the transform twice to <span class="math inline">\(F=G\)</span>, obtaining <span class="math inline">\(f(-s)=g(-s)\)</span>.</p>
+<ul>
+<li>Derivatives into multiplication</li>
+</ul>
+<p><span class="math display">\[\mathcal{F}\left\{ \frac{d}{ds}f(s) \right\} = -ixF(x)\]</span></p>
+<ul>
+<li>Translation into exponential multiplication</li>
+</ul>
+<p><span class="math display">\[\mathcal{F}\left\{ f(s + \tau) \right\} = e^{-i\tau x}F(x)\]</span></p>
+<ul>
+<li>Convolution property</li>
+</ul>
+<p><span class="math display">\[\mathcal{F}\left\{ f(s)g(s) \right\} = F \ast G\]</span></p>
+<ul>
+<li>Where <span class="math inline">\(F \ast G = \frac{1}{\sqrt{2\pi}}\int_{-\infty}^{\infty} F(x - u)G(u)\,du\)</span></li>
+</ul>
+<p>For real <span class="math inline">\(\tau\)</span>, substitute <span class="math inline">\(u=s+\tau\)</span> to obtain the phase factor. For the derivative, integrate by parts and check that the boundary term vanishes. The factor <span class="math inline">\(1/\sqrt{2\pi}\)</span> is included in our definition of convolution.</p>
+<ul>
+<li>Multiplication into derivatives</li>
+</ul>
+<p><span class="math display">\[\mathcal{F}\left\{ isf(s) \right\} = \frac{d}{dx}F(x)\]</span></p>
+<ul>
+<li>Exponential multiplication into translation</li>
+</ul>
+<p><span class="math display">\[\mathcal{F}\left\{ e^{i\tau s}f(s) \right\} = F(x + \tau)\]</span></p>
+<ul>
+<li>Convolution property</li>
+</ul>
+<p><span class="math display">\[\mathcal{F}\left\{ f \ast g \right\} = F(x)G(x)\]</span></p>
+<ul>
+<li>Where <span class="math inline">\(f \ast g = \frac{1}{\sqrt{2\pi}}\int_{-\infty}^{\infty} f(s - u)g(u)\,du\)</span></li>
+</ul>
+<p>For real <span class="math inline">\(\tau\)</span>, combine <span class="math inline">\(e^{i\tau s}\)</span> with <span class="math inline">\(e^{isx}\)</span> to shift the output to <span class="math inline">\(x+\tau\)</span>. Differentiating the kernel with respect to <span class="math inline">\(x\)</span> brings down <span class="math inline">\(is\)</span>.</p>
+</div>
+<div id="slide-10" class="section level2 hasAnchor" number="4.4">
+<h2><span class="header-section-number">4.4</span> Example: Third Order Linear PDE<a href="fourier.html#slide-10" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p><span class="math display">\[\frac{\partial U}{\partial t} + \frac{\partial U}{\partial x} + \frac{\partial^{3}U}{\partial x^{3}} = 0,\quad U = U(x,t)\]</span></p>
+<p><span class="math display">\[\frac{\partial U}{\partial t} = -\frac{\partial U}{\partial x} - \frac{\partial^{3}U}{\partial x^{3}}\]</span></p>
+<p><span class="math display">\[\mathcal{F}^{-1}\left\{ \frac{\partial U}{\partial t} \right\} = \mathcal{F}^{-1}\left\{ -\frac{\partial U}{\partial x} - \frac{\partial^{3}U}{\partial x^{3}} \right\}\]</span></p>
+<p><span class="math display">\[\mathcal{F}^{-1}\left\{ \frac{\partial U}{\partial t} \right\} = -\mathcal{F}^{-1}\left\{ \frac{\partial U}{\partial x} \right\} - \mathcal{F}^{-1}\left\{ \frac{\partial^{3}U}{\partial x^{3}} \right\}\]</span></p>
+<p><span class="math display">\[\mathcal{F}^{-1}\left\{ \frac{\partial U}{\partial t} \right\} = -\mathcal{F}^{-1}\left\{ \frac{\partial U}{\partial x} \right\} - \mathcal{F}^{-1}\left\{ \frac{\partial^{3}U}{\partial x^{3}} \right\}\]</span></p>
+<p><span class="math display">\[\frac{\partial u}{\partial t} = -is\,u - (is)^{3}u,\quad u(s,t)=\mathcal{F}^{-1}_x\{U(x,t)\}\]</span></p>
+<p><span class="math display">\[\frac{\partial u}{\partial t} = is\left( s^{2} - 1 \right)u\]</span></p>
+<p><span class="math display">\[\frac{\partial u}{\partial t} = is\left( s^{2} - 1 \right)u\]</span></p>
+<p><span class="math display">\[u = c(s)e^{is\left( s^{2} - 1 \right)t}\]</span></p>
+<p><span class="math display">\[\mathcal{F}\left\{ u \right\} = \mathcal{F}\left\{ c(s)e^{is\left( s^{2} - 1 \right)t} \right\}\]</span></p>
+<p><span class="math display">\[U = \frac{1}{\sqrt{2\pi}}\int_{-\infty}^{\infty} c(s)e^{is\left( s^{2} - 1 \right)t}e^{isx}\,ds\]</span></p>
+<p>Despite some shaky logical foundations and purely formal manipulations, any answer given in this paper is completely legitimate if we check that</p>
+<ol style="list-style-type: decimal">
+<li>The final solution, which is in the form of an integral, converges.</li>
+<li>The solution satisfies the original equation.</li>
+</ol>
+<p>…of course, there may be other solutions.</p>
+</div>
+<div id="slide-13" class="section level2 hasAnchor" number="4.5">
+<h2><span class="header-section-number">4.5</span> Example: Second Order Linear ODE<a href="fourier.html#slide-13" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p><span class="math display">\[\frac{d^{2}Y}{dx^{2}} + \frac{dY}{dx} + xY = 0\]</span></p>
+<p><span class="math display">\[\mathcal{F}^{-1}\left\{ \frac{d^{2}Y}{dx^{2}} + \frac{dY}{dx} + xY \right\} = \mathcal{F}^{-1}\{ 0 \}\]</span></p>
+<p><span class="math display">\[\mathcal{F}^{-1}\left\{ \frac{d^{2}Y}{dx^{2}} \right\} + \mathcal{F}^{-1}\left\{ \frac{dY}{dx} \right\} + \mathcal{F}^{-1}\left\{ xY \right\} = 0\]</span></p>
+<p>For polynomial coefficients, multiplication by <span class="math inline">\(x^k\)</span> produces derivatives of order <span class="math inline">\(k\)</span> in the transformed variable. When the highest polynomial degree is below the original differential order, the transform reduces the order. Here the linear coefficient <span class="math inline">\(x\)</span> reduces a second-order equation to first order.</p>
+<p><span class="math display">\[\mathcal{F}^{-1}\left\{ \frac{d^{2}Y}{dx^{2}} \right\} + \mathcal{F}^{-1}\left\{ \frac{dY}{dx} \right\} + \mathcal{F}^{-1}\left\{ xY \right\} = 0\]</span></p>
+<p><span class="math display">\[(is)^{2}y(s) + is\,y(s) + \mathcal{F}^{-1}\left\{ xY \right\} = 0\]</span></p>
+<ul>
+<li>Use the property</li>
+</ul>
+<p><span class="math display">\[\mathcal{F}\left\{ \frac{d}{ds}y(s) \right\} = -ixY(x)\]</span></p>
+<p><span class="math display">\[i\frac{d}{ds}y(s) = \mathcal{F}^{-1}\left\{ xY(x) \right\}\]</span></p>
+<p><span class="math display">\[\mathcal{F}^{-1}\left\{ \frac{d^{2}Y}{dx^{2}} \right\} + \mathcal{F}^{-1}\left\{ \frac{dY}{dx} \right\} + \mathcal{F}^{-1}\left\{ xY \right\} = 0\]</span></p>
+<p><span class="math display">\[(is)^{2}y(s) + is\,y(s) + i\frac{dy}{ds} = 0\]</span></p>
+<p><span class="math display">\[\frac{dy}{ds} = -\left( is^{2} + s \right)y\]</span></p>
+<p><span class="math display">\[\int\frac{dy}{y} = -\int\left( is^{2} + s \right)\,ds\]</span></p>
+<p><span class="math display">\[\int\frac{dy}{y} = -\int\left( is^{2} + s \right)\,ds\]</span></p>
+<p><span class="math display">\[\ln(y) = -i\frac{s^{3}}{3} - \frac{s^{2}}{2} + c&#39;\]</span></p>
+<p><span class="math display">\[y(s) = ce^{-i\frac{s^{3}}{3} - \frac{s^{2}}{2}}\]</span></p>
+<p>Write <span class="math inline">\(A/2=c/\sqrt{2\pi}\)</span>.</p>
+<p><span class="math display">\[Y(x) = \frac{A}{2}\int_{-\infty}^{\infty} e^{isx}e^{-i\frac{s^{3}}{3} - \frac{s^{2}}{2}}\,ds\]</span></p>
+<p><span class="math display">\[Y(x) = \frac{A}{2}\int_{-\infty}^{\infty} e^{isx}e^{-i\frac{s^{3}}{3} - \frac{s^{2}}{2}}\,ds\]</span></p>
+<p><span class="math display">\[Y(x) = \frac{A}{2}\int_{-\infty}^{\infty} e^{i\left( sx - \frac{s^{3}}{3} \right)}e^{-\frac{s^{2}}{2}}\,ds\]</span></p>
+<p><span class="math display">\[Y(x) = \frac{A}{2}\int_{-\infty}^{\infty} \cos\left( sx - \frac{s^{3}}{3} \right)e^{-\frac{s^{2}}{2}}\,ds\]</span></p>
+<p><span class="math display">\[Y(x) = A\int_{0}^{\infty} \cos\left( sx - \frac{s^{3}}{3} \right)e^{-\frac{s^{2}}{2}}\,ds\]</span></p>
+<p>The sine term is odd and integrates to zero. The cosine term is even, so restricting to <span class="math inline">\(s\geq 0\)</span> doubles its coefficient. Replacing <span class="math inline">\(+dY/dx\)</span> by <span class="math inline">\(-dY/dx\)</span> would give exponential growth instead of Gaussian decay on the real axis.</p>
+</div>
+<div id="slide-18" class="section level2 hasAnchor" number="4.6">
+<h2><span class="header-section-number">4.6</span> Fourier’s Theorem<a href="fourier.html#slide-18" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p><span class="math display">\[\mathcal{F}\{\mathcal{F}f\}(x)=\mathcal{F}\{F\}(x)=f(-x)\]</span></p>
+<p>Square integrability is defined by</p>
+<p><span class="math display">\[f\in L^2(\mathbb R)\quad\Longleftrightarrow\quad\int_{-\infty}^{\infty}|f(x)|^2\,dx&lt;\infty.\]</span></p>
+<p>For continuous <span class="math inline">\(f\)</span>, a sufficient tail bound is <span class="math inline">\(|f(x)|\le C/|x|^{1/2+\varepsilon}\)</span> for large <span class="math inline">\(|x|\)</span> and some <span class="math inline">\(\varepsilon&gt;0\)</span>.</p>
+<p>Examples</p>
+<p><span class="math display">\[\frac{1}{\sqrt{x^{2} + 1}},\ e^{-x^{4}},\ \frac{\sin(x)}{x^{2} + 1}\]</span></p>
+<p>The double-transform identity holds in the <span class="math inline">\(L^2\)</span> sense. In the first example the tail behaves like <span class="math inline">\(1/|x|\)</span>, so its square is integrable even though the function itself is not absolutely integrable.</p>
+<p><span class="math display">\[\mathcal{F}\{\mathcal{F}f\}(x)=\mathcal{F}\{F\}(x)=f(-x)\]</span></p>
+<p>For pointwise inversion at continuity points, assume also <span class="math inline">\(\mathcal F f\in L^1\)</span>.</p>
+<p>Absolute integrability is defined by</p>
+<p><span class="math display">\[f\in L^1(\mathbb R)\quad\Longleftrightarrow\quad\int_{-\infty}^{\infty}|f(x)|\,dx&lt;\infty.\]</span></p>
+<p>For continuous <span class="math inline">\(f\)</span>, a sufficient tail bound is <span class="math inline">\(|f(x)|\le C/|x|^{1+\varepsilon}\)</span> for large <span class="math inline">\(|x|\)</span> and some <span class="math inline">\(\varepsilon&gt;0\)</span>.</p>
+<p>Examples</p>
+<p><span class="math display">\[\frac{1}{|x|^{\frac{2}{3}}\sqrt{x^{2} + 1}},\ e^{-x^{4}},\ \frac{\sin(x)}{x^{2} + 1}\]</span></p>
+<p>For general <span class="math inline">\(L^1\)</span> functions, interpret the double transform in the distributional sense. Near zero, the first example behaves like <span class="math inline">\(|x|^{-2/3}\)</span>, which is integrable but has a nonintegrable square. For power-law tails, <span class="math inline">\(L^1\)</span> requires faster decay than <span class="math inline">\(L^2\)</span>.</p>
+<ul>
+<li>Allows us to calculate many new definite integrals</li>
+</ul>
+<p><span class="math display">\[\mathcal F\{e^{-|x|}\}(s)=F(s)=\sqrt{\frac{2}{\pi}}\,\frac{1}{1+s^2}\]</span></p>
+<p><span class="math display">\[|x| = \left\{ \begin{aligned}
+-x, &amp;\quad x &lt; 0 \\
+x, &amp;\quad x \geq 0
+\end{aligned} \right.\]</span></p>
+<p><span class="math display">\[\int_{-\infty}^{\infty}\frac{e^{isx}}{s^{2} + 1}\,ds = \pi e^{-|x|}\]</span></p>
+<p>Split the transform at zero. The two half-line integrals give <span class="math inline">\(1/(1+is)\)</span> and <span class="math inline">\(1/(1-is)\)</span> before normalisation. Apply the transform again and use the evenness of <span class="math inline">\(e^{-|x|}\)</span>.</p>
+</div>
+<div id="slide-21" class="section level2 hasAnchor" number="4.7">
+<h2><span class="header-section-number">4.7</span> Difference-Differential Equation<a href="fourier.html#slide-21" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p><span class="math display">\[\frac{d}{dx}f(x) + f(x) + f(x + 1) = \frac{1}{x^{2} + 1}\]</span></p>
+<p><span class="math display">\[\mathcal{F}\left\{ f(x + \tau) \right\}(s) = e^{-i\tau s}F(s)\]</span></p>
+<p><span class="math display">\[-isF(s) + F(s) + e^{-is}F(s) = \sqrt{\frac{\pi}{2}}e^{-|s|}\]</span></p>
+<p><span class="math display">\[F(s) = \sqrt{\frac{\pi}{2}}\,\frac{e^{-|s|}}{-is + 1 + e^{-is}}\]</span></p>
+<p><span class="math display">\[F(s) = \sqrt{\frac{\pi}{2}}\,\frac{e^{-|s|}}{-is + 1 + e^{-is}}\]</span></p>
+<p><span class="math display">\[f(x) = \frac{1}{2}\int_{-\infty}^{\infty} \frac{e^{-|s|}}{-is + 1 + e^{-is}}e^{-isx}\,ds\]</span></p>
+<p><span class="math display">\[\begin{aligned}
+f(x) &amp;= \frac{1}{2}\int_{-\infty}^{0} \frac{e^{-|s|}}{-is + 1 + e^{-is}}e^{-isx}\,ds\\
+&amp;\quad + \frac{1}{2}\int_{0}^{\infty} \frac{e^{-|s|}}{-is + 1 + e^{-is}}e^{-isx}\,ds
+\end{aligned}\]</span></p>
+<p><span class="math display">\[\begin{aligned}
+f(x) &amp;= \frac{1}{2}\int_{-\infty}^{0} \frac{e^{-|s|}}{-is + 1 + e^{-is}}e^{-isx}\,ds\\
+&amp;\quad + \frac{1}{2}\int_{0}^{\infty} \frac{e^{-|s|}}{-is + 1 + e^{-is}}e^{-isx}\,ds
+\end{aligned}\]</span></p>
+<p><span class="math display">\[\begin{aligned}
+f(x) &amp;= \frac{1}{2}\int_{0}^{\infty}\frac{\left( \cos(sx) - i\sin(sx) \right)e^{-s}\,ds}{1 + \cos(s) - i\sin(s) - is}\\
+&amp;\quad + \frac{1}{2}\int_{0}^{\infty}\frac{\left( \cos(sx) + i\sin(sx) \right)e^{-s}\,ds}{1 + \cos(s) + i\sin(s) + is}
+\end{aligned}\]</span></p>
+<p>Replace <span class="math inline">\(s\)</span> by <span class="math inline">\(-s\)</span> in the negative half of the integral and reverse the limits. The two terms are complex conjugates, so their average is real.</p>
+<p><span class="math display">\[\begin{aligned}
+f(x) &amp;= \frac{1}{2}\int_{0}^{\infty}\frac{\left( \cos(sx) - i\sin(sx) \right)e^{-s}\,ds}{1 + \cos(s) - i\sin(s) - is}\\
+&amp;\quad + \frac{1}{2}\int_{0}^{\infty}\frac{\left( \cos(sx) + i\sin(sx) \right)e^{-s}\,ds}{1 + \cos(s) + i\sin(s) + is}
+\end{aligned}\]</span></p>
+<p><span class="math display">\[= \int_{0}^{\infty}\frac{\cos(sx) + \cos(sx - s) + s\sin(sx)}{2 + 2\cos(s) + 2s\sin(s) + s^{2}}e^{-s}\,ds\]</span></p>
+<p>The denominator is <span class="math inline">\((1+\cos s)^2+(s+\sin s)^2\)</span>. Multiply by the conjugate and use the cosine difference identity. This gives a particular solution. Additional solutions can arise from the homogeneous equation if the allowed function class is enlarged.</p>
+</div>
+<div id="slide-25" class="section level2 hasAnchor" number="4.8">
+<h2><span class="header-section-number">4.8</span> Transform for Complex Functions<a href="fourier.html#slide-25" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p><span class="math display">\[\mathcal{F}\left\{ f(s) \right\} = F(x) = \frac{1}{\sqrt{2\pi}}\int_{C} e^{isx}f(s)\,ds\]</span></p>
+<p>Choose <span class="math inline">\(C\)</span> so the integral converges and differentiation under the integral is valid.</p>
+<ul>
+<li>On a closed contour, the endpoint values of <span class="math inline">\(e^{isx}f(s)\)</span> must agree.</li>
+<li>On a contour extending to infinity at both ends, require <span class="math inline">\(e^{isx}f(s)\to 0\)</span> at each end.</li>
+</ul>
+<p>The exponential can grow off the real axis. Check decay of the full integrand along each end of the contour. These endpoint conditions cancel the boundary term in integration by parts.</p>
+<p><span class="math display">\[\mathcal{F}\left\{ \frac{d}{ds}f(s) \right\} = -ixF(x)\]</span></p>
+<p><span class="math display">\[\int_{a}^{b} u\,dv = [uv]_{a}^{b} - \int_{a}^{b} v\,du\]</span></p>
+<ul>
+<li>Each contour satisfying the convergence and boundary conditions gives a solution. Different contours can give independent solutions.</li>
+</ul>
+<p>Set <span class="math inline">\(u=e^{isx}\)</span> and <span class="math inline">\(dv=f^\prime(s)\,ds\)</span>. The endpoint contribution <span class="math inline">\([e^{isx}f(s)]_{\partial C}\)</span> vanishes. The remaining integral gives <span class="math inline">\(-ixF(x)\)</span> with our normalisation.</p>
+</div>
+<div id="slide-27" class="section level2 hasAnchor" number="4.9">
+<h2><span class="header-section-number">4.9</span> Second Solution of the Second Order Linear ODE<a href="fourier.html#slide-27" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p><span class="math display">\[\frac{d^{2}Y}{dx^{2}} + \frac{dY}{dx} + xY = 0\]</span></p>
+<p><span class="math display">\[Y(x) = A\int_{0}^{\infty} \cos\left( sx - \frac{s^{3}}{3} \right)e^{-\frac{s^{2}}{2}}\,ds\]</span></p>
+<p><span class="math display">\[Y(x) = \frac{A}{2}\int_{-\infty}^{\infty} e^{i\left( sx - \frac{s^{3}}{3} \right)}e^{-\frac{s^{2}}{2}}\,ds\]</span></p>
+<p>This second-order homogeneous equation has two linearly independent solutions. The cosine integral supplies one. Varying <span class="math inline">\(A\)</span> changes only its scale, so we now seek a second solution.</p>
+<p><span class="math display">\[\frac{d^{2}Y}{dx^{2}} + \frac{dY}{dx} + xY = 0\]</span></p>
+<p><span class="math display">\[Y(x) = \frac{A}{2}\int_{-\infty}^{\infty} e^{i\left( sx - \frac{s^{3}}{3} \right)}e^{-\frac{s^{2}}{2}}\,ds\]</span></p>
+<p><span class="math display">\[\int_{C} e^{i\left( sx - \frac{s^{3}}{3} \right)}e^{-\frac{s^{2}}{2}}\,ds\]</span></p>
+<p>The real axis already gives a convergent integral. To find a different solution, change one end of the path and keep the positive real ray. A deformation with the same endpoints and vanishing connecting arcs would leave the integral unchanged.</p>
+<p><span class="math display">\[\frac{d^{2}Y}{dx^{2}} + \frac{dY}{dx} + xY = 0\]</span></p>
+<p><span class="math display">\[\int_{C} e^{i\left( sx - \frac{s^{3}}{3} \right)}e^{-\frac{s^{2}}{2}}\,ds\]</span></p>
+<p><span class="math display">\[isx - \frac{is^{3}}{3} - \frac{s^{2}}{2}\]</span></p>
+<p>Choose <span class="math inline">\(C\)</span> from <span class="math inline">\(+i\infty\)</span> to <span class="math inline">\(0\)</span>, then along the positive real axis. On the first leg, <span class="math inline">\(s=it\)</span> with <span class="math inline">\(t\)</span> decreasing from <span class="math inline">\(\infty\)</span> to <span class="math inline">\(0\)</span>. The real exponent <span class="math inline">\(-tx-t^3/3+t^2/2\)</span> tends to <span class="math inline">\(-\infty\)</span> as <span class="math inline">\(t\to\infty\)</span>.</p>
+<p>For <span class="math inline">\(s=it\)</span>, the cubic contribution is <span class="math inline">\(-t^3/3\)</span>. It dominates the positive quadratic term for large positive <span class="math inline">\(t\)</span>. On the real ray the Gaussian controls the magnitude. Both bounds still hold after multiplying by <span class="math inline">\(s\)</span> or <span class="math inline">\(s^2\)</span> to differentiate in <span class="math inline">\(x\)</span>.</p>
+<p><span class="math display">\[\int_{C} e^{i\left( sx - \frac{s^{3}}{3} \right)}e^{-\frac{s^{2}}{2}}\,ds\]</span></p>
+<p><span class="math display">\[-Bi\int_{C} e^{i\left( sx - \frac{s^{3}}{3} \right)}e^{-\frac{s^{2}}{2}}\,ds\]</span></p>
+<p><span class="math display">\[= -Bi\int_{\infty}^{0} e^{i\left( itx + \frac{it^{3}}{3} \right)}e^{\frac{t^{2}}{2}}\,i\,dt\]</span></p>
+<p><span class="math display">\[-Bi\int_{0}^{\infty} e^{i\left( sx - \frac{s^{3}}{3} \right)}e^{-\frac{s^{2}}{2}}\,ds\]</span></p>
+<p>Traverse the imaginary ray towards zero. Since <span class="math inline">\(ds=i\,dt\)</span>, the factor <span class="math inline">\(-Bi\)</span> becomes <span class="math inline">\(B\)</span> on this leg, and reversing the limits then gives <span class="math inline">\(-B\)</span>. The positive real ray keeps its original orientation.</p>
+<p><span class="math display">\[-Bi\int_{\infty}^{0} e^{i\left( itx + \frac{it^{3}}{3} \right)}e^{\frac{t^{2}}{2}}\,i\,dt - Bi\int_{0}^{\infty} e^{i\left( sx - \frac{s^{3}}{3} \right)}e^{-\frac{s^{2}}{2}}\,ds\]</span></p>
+<p><span class="math display">\[= -B\int_{0}^{\infty} e^{-\frac{t^{3}}{3} + \frac{t^{2}}{2} - tx}\,dt\]</span></p>
+<p><span class="math display">\[-Bi\int_{0}^{\infty} \cos\left( sx - \frac{s^{3}}{3} \right)e^{-\frac{s^{2}}{2}}\,ds - Bi\int_{0}^{\infty} i\sin\left( sx - \frac{s^{3}}{3} \right)e^{-\frac{s^{2}}{2}}\,ds\]</span></p>
+<p>Use Euler’s formula on the real ray. Multiplying the sine term by <span class="math inline">\(-Bi\)</span> gives a real coefficient <span class="math inline">\(B\)</span>, while the cosine term has coefficient <span class="math inline">\(-Bi\)</span>.</p>
+<p>Take the real part for real <span class="math inline">\(B\)</span>. The cosine integral multiplied by <span class="math inline">\(-Bi\)</span> is purely imaginary.</p>
+<p><span class="math display">\[-B\int_{0}^{\infty} e^{-\frac{t^{3}}{3} + \frac{t^{2}}{2} - tx}\,dt\]</span></p>
+<p><span class="math display">\[-Bi\int_{0}^{\infty} i\sin\left( sx - \frac{s^{3}}{3} \right)e^{-\frac{s^{2}}{2}}\,ds\]</span></p>
+<p><span class="math display">\[= B\int_{0}^{\infty}\left( e^{-\frac{s^{2}}{2}}\sin\left( sx - \frac{s^{3}}{3} \right) - e^{-\frac{s^{3}}{3} + \frac{s^{2}}{2} - sx} \right)\,ds\]</span></p>
+<p>The equation has real coefficients, so the real part of a complex solution is itself a solution. Rename the integration variable <span class="math inline">\(t\)</span> as <span class="math inline">\(s\)</span> before combining the real integrals.</p>
+<p><span class="math display">\[\frac{d^{2}Y}{dx^{2}} + \frac{dY}{dx} + xY = 0\]</span></p>
+<p><span class="math display">\[\begin{aligned}
+Y(x) &amp;= A\int_0^\infty e^{-s^2/2}\cos\left(sx-\frac{s^3}{3}\right)\,ds\\
+&amp;\quad+B\int_0^\infty\left[e^{-s^2/2}\sin\left(sx-\frac{s^3}{3}\right)
+-e^{-s^3/3+s^2/2-sx}\right]\,ds.
+\end{aligned}\]</span></p>
+<p>The first integral is bounded in <span class="math inline">\(x\)</span> by the integral of the Gaussian. The sine integral is also bounded, but the exponential integral grows without bound as <span class="math inline">\(x\to-\infty\)</span>, as seen by restricting it to <span class="math inline">\(1\le s\le 2\)</span>. This proves independence. The constants <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> can therefore fit two initial conditions.</p>
+
+</div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+            </section>
+
+          </div>
+        </div>
+      </div>
+<a href="quantum-mechanics.html" class="navigation navigation-prev navigation-unique" aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
+
+    </div>
+  </div>
+<script src="libs/gitbook-2.6.7/js/app.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/clipboard.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-search.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
+<script src="libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script>
+gitbook.require(["gitbook"], function(gitbook) {
+gitbook.start({
+  "sharing": {
+    "github": false,
+    "facebook": true,
+    "twitter": true,
+    "linkedin": false,
+    "weibo": false,
+    "instapaper": false,
+    "vk": false,
+    "whatsapp": false,
+    "all": ["facebook", "twitter", "linkedin", "weibo", "instapaper"]
+  },
+  "fontsettings": {
+    "theme": "white",
+    "family": "sans",
+    "size": 2
+  },
+  "edit": {
+    "link": "https://github.com/zhigenlin/physics/edit/main/05-chapter5.Rmd",
+    "text": "Edit"
+  },
+  "history": {
+    "link": null,
+    "text": null
+  },
+  "view": {
+    "link": "https://github.com/zhigenlin/physics/blob/main/05-chapter5.Rmd",
+    "text": null
+  },
+  "download": null,
+  "search": {
+    "engine": "fuse",
+    "options": null
+  },
+  "toc": {
+    "collapse": "subsection"
+  }
+});
+});
+</script>
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+</body>
+
+</html>
