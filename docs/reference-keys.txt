@@ -11,8 +11,6 @@ appendix-1-entanglement-example
 appendix-2-entanglement-in-practice
 uncertainty-principle
 references-1
-final-remarks
-references-2
 slide-1
 slide-2
 slide-3
