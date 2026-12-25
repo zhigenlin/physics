@@ -4,6 +4,8 @@ I mentioned Fourier Transforms in the example on quantum mechanics entanglement.
 
 ## Using Fourier Transforms {#slide-2}
 
+Examples of problems that can be solved:
+
 - Differential equations
   $$y\frac{d^2y}{dx^2} + \left(\frac{dy}{dx}\right)^2 = 0$$
 - Difference equations
@@ -28,6 +30,8 @@ $$\mathcal{F}\left\{ f(s) \right\} = F(x) = \frac{1}{\sqrt{2\pi}}\int_{-\infty}^
 $$\mathcal{F}^{-1}\left\{ F(x) \right\} = f(s) = \frac{1}{\sqrt{2\pi}}\int_{-\infty}^{\infty} F(x)e^{-isx}\,dx$$
 
 ## Properties of Fourier Transforms {#slide-7}
+
+The most important property of Fourier transforms is arguably that it transforms plain derivatives (including the 2nd, 3rd, 4th derivatives, etc.) into muliplication when in frequency space. In other words, Fourier transforms are to derivatives what logarithms are to multiplication.
 
 Assume smooth, rapidly decreasing functions for these identities. For $L^2$ functions, equality holds almost everywhere. The constant $c$ may be real or complex.
 
